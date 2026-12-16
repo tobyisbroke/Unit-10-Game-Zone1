@@ -1,0 +1,47 @@
+import java.util.Scanner;
+
+public class RandomGuessWithExceptionHandling
+{
+    public static void main(String[] args)
+    {
+        final int LOW = 1;
+        final int HIGH = 100;
+        int secret = (int) (Math.random() * HIGH) + LOW;
+        int attempts = 0;
+        boolean correct = false;
+        Scanner input = new Scanner(System.in);
+        System.out.println("I'm thinking of a number between " + LOW + " and " + HIGH + ".");
+        while (!correct)
+        {
+            System.out.print("Enter your guess: ");
+            String entry = input.nextLine();
+            int guess;
+            try
+            {
+                guess = Integer.parseInt(entry.trim());
+            }
+            catch (NumberFormatException e)
+            {
+                System.out.println("\"" + entry + "\" is not an integer. Please try again.");
+                continue;
+            }
+
+            attempts++;
+            if (guess < secret)
+            {
+                System.out.println("Too low. Try again.");
+            }
+            else if (guess > secret)
+            {
+                System.out.println("Too high. Try again.");
+            }
+            else
+            {
+                correct = true;
+                System.out.println("Correct! You guessed the number in " + attempts +
+                    (attempts == 1 ? " attempt." : " attempts."));
+            }
+        }
+        input.close();
+    }
+}
